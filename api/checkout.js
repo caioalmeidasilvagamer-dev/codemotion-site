@@ -80,7 +80,12 @@ export async function POST(request) {
     if (result instanceof Response) return result;
     return Response.json({ id: result.id, url: result.url }, { status: 200 });
   } catch (err) {
-    console.error('Checkout creation failed:', err?.type || err?.message);
+    console.error('Checkout creation failed:', {
+      type: err?.type,
+      code: err?.code,
+      param: err?.param,
+      message: err?.message,
+    });
     return Response.json(
       { error: 'Unable to start checkout session. Please try again.' },
       { status: 500 }
