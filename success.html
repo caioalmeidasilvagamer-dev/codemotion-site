@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ORDER CONFIRMED // CodeMotion Full Studio</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050507'/%3E%3Crect width='32' height='4' fill='%2300F0FF'/%3E%3Crect y='28' width='32' height='4' fill='%23FF1E8E'/%3E%3Cpath d='M8 11l6 5-6 5M16 21h8' stroke='%2322FF66' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .success-wrap {
+      padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 3.5vw, 3rem);
+      display: grid;
+      gap: 2rem;
+      max-width: 920px;
+      margin-inline: auto;
+    }
+    .status-box {
+      border: 1.5px solid var(--line-dark-strong);
+      background: var(--void-2);
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .status-box.is-paid { border-color: var(--acid); box-shadow: 6px 6px 0 var(--cyan); }
+    .status-box.is-err { border-color: var(--magenta); }
+    .status-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      border-top: 1px solid var(--line-dark);
+      border-left: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .status-meta div {
+      padding: 0.7rem 0.85rem;
+      border-right: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      color: var(--ink-dark-dim);
+    }
+    .status-meta strong {
+      display: block;
+      color: var(--ink-dark);
+      font-size: 0.85rem;
+      margin-top: 0.2rem;
+      word-break: break-word;
+    }
+    .dl-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+  </style>
+</head>
+<body class="grid-bg">
+
+  <div class="smpte-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="topbar__brand" href="./index.html">
+        <img class="topbar__avatar" src="./assets/caio-avatar.jpg" width="28" height="28" alt="Caio Almeida avatar" />
+        <span>CODEMOTION<em>.ENGINE</em></span>
+      </a>
+      <a class="topbar__cta" href="./index.html">← BACK TO SITE</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="frame">
+      <div class="success-wrap">
+        <div>
+          <div class="sec-index" id="order-kicker">[VERIFYING_PAYMENT // STRIPE]</div>
+          <h1 class="sec-title" id="order-title">CHECKING YOUR ORDER...</h1>
+        </div>
+
+        <section class="status-box" id="status-box" aria-live="polite">
+          <p id="order-msg" style="margin:0;color:var(--ink-dark-muted)">
+            Validating your Stripe checkout session and preparing your private Full Studio ZIP download.
+          </p>
+
+          <div class="status-meta" id="order-meta" hidden>
+            <div>STATUS<strong id="m-status">—</strong></div>
+            <div>TOTAL PAID<strong id="m-total">—</strong></div>
+            <div>RECEIPT EMAIL<strong id="m-email">—</strong></div>
+          </div>
+
+          <div class="dl-actions" id="order-actions" hidden>
+            <a class="btn btn--acid" id="btn-download" href="#">DOWNLOAD FULL STUDIO ZIP (42 MB) ↓</a>
+            <a class="btn btn--wire-dark" id="btn-invoice" href="#" target="_blank" rel="noopener noreferrer" hidden>VIEW INVOICE / RECEIPT ↗</a>
+          </div>
+        </section>
+
+        <section class="status-box" id="quickstart-box" hidden>
+          <div class="sec-index">[30-SECOND QUICKSTART]</div>
+          <div class="cmd-box">
+            <div class="cmd-box__top">
+              <span>&gt;_ INSTALL SKILL &amp; RUN SMOKE TEST</span>
+            </div>
+            <div class="cmd-box__body">
+# 1. Unzip code-motion-full-studio-19.zip and enter the folder<br>
+# 2. Install SKILL.md for Codex, OpenCode, Antigravity, OpenBot, Cursor &amp; Claude Code:<br>
+bash install.sh &nbsp;&nbsp;# macOS / Linux<br>
+.\install.ps1 &nbsp;&nbsp;&nbsp;&nbsp;# Windows PowerShell<br><br>
+# 3. Verify Node 22+, Chrome/Edge &amp; FFmpeg:<br>
+node scripts/doctor.mjs --smoke
+            </div>
+          </div>
+          <p style="margin:0;font-size:0.9rem;color:var(--ink-dark-muted)">
+            Bookmark this URL if you ever need to re-download your ZIP, or message <a href="https://www.instagram.com/caiodevtec/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline">@caiodevtec</a> with your Stripe receipt email.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (async () => {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get('session_id');
+      const kicker = document.getElementById('order-kicker');
+      const title = document.getElementById('order-title');
+      const msg = document.getElementById('order-msg');
+      const box = document.getElementById('status-box');
+      const meta = document.getElementById('order-meta');
+      const actions = document.getElementById('order-actions');
+      const quick = document.getElementById('quickstart-box');
+
+      function showError(headline, detail) {
+        box.classList.add('is-err');
+        kicker.textContent = '[ERROR // VERIFICATION_FAILED]';
+        title.textContent = headline;
+        msg.textContent = detail;
+      }
+
+      if (!sessionId) {
+        showError('MISSING SESSION ID', 'Open this page directly from your Stripe confirmation redirect.');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/session-status?session_id=' + encodeURIComponent(sessionId));
+        const data = await res.json();
+        if (!res.ok) {
+          showError('ORDER NOT FOUND', data.error || 'Could not validate this checkout session.');
+          return;
+        }
+
+        if (!data.paid) {
+          showError('PAYMENT PENDING', 'Stripe reports payment status "' + data.payment_status + '". Refresh in a few seconds once confirmed.');
+          return;
+        }
+
+        box.classList.add('is-paid');
+        kicker.textContent = '[SIGNAL_LOCKED // PAYMENT_VERIFIED]';
+        title.textContent = 'FULL STUDIO UNLOCKED.';
+        msg.textContent = 'Your payment is confirmed. Click below to download all 4 engines, runnable examples, presets, and your commercial license.';
+
+        const amount = typeof data.amount_total === 'number'
+          ? new Intl.NumberFormat('en-US', { style: 'currency', currency: (data.currency || 'usd').toUpperCase() }).format(data.amount_total / 100)
+          : '$19.00';
+
+        document.getElementById('m-status').textContent = 'PAID ✓';
+        document.getElementById('m-total').textContent = amount;
+        document.getElementById('m-email').textContent = data.customer_email || 'Sent by Stripe';
+        meta.hidden = false;
+
+        const dlBtn = document.getElementById('btn-download');
+        dlBtn.href = data.download_url;
+
+        const invUrl = data.hosted_invoice_url || data.invoice_pdf;
+        if (invUrl) {
+          const invBtn = document.getElementById('btn-invoice');
+          invBtn.href = invUrl;
+          invBtn.hidden = false;
+        }
+
+        actions.hidden = false;
+        quick.hidden = false;
+      } catch {
+        showError('NETWORK ERROR', 'Unable to contact verification server. Reload this page to try again.');
+      }
+    })();
+  </script>
+</body>
+</html>

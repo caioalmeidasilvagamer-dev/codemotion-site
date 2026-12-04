@@ -1,0 +1,10 @@
+{
+  "name": "codemotion-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "^2.3.0",
+    "stripe": "^18.2.0"
+  }
+}

@@ -1,16 +1,42 @@
 (() => {
   'use strict';
 
-  // 1. Apply 1-file config URLs
+  // 1. Apply 1-file config URLs & Direct Stripe Checkout handler
   const cfg = window.CODEMOTION_CONFIG || {};
   const map = {
-    studio: cfg.gumroadStudioUrl || cfg.gumroadOperatorUrl,
+    studio: cfg.checkoutMode === 'stripe' ? cfg.stripeCheckoutEndpoint : cfg.gumroadStudioUrl,
     lite: cfg.githubLiteUrl,
     githubProfile: cfg.githubProfileUrl,
     instagram: cfg.instagramUrl,
   };
   document.querySelectorAll('[data-link]').forEach((el) => {
-    const url = map[el.getAttribute('data-link')];
+    const key = el.getAttribute('data-link');
+    const url = map[key];
+    if (key === 'studio' && cfg.checkoutMode === 'stripe' && cfg.stripeCheckoutEndpoint) {
+      el.setAttribute('href', cfg.stripeCheckoutEndpoint);
+      el.addEventListener('click', async (ev) => {
+        ev.preventDefault();
+        if (el.dataset.loading === '1') return;
+        const originalText = el.textContent;
+        el.dataset.loading = '1';
+        el.textContent = 'OPENING STRIPE...';
+        try {
+          const res = await fetch(cfg.stripeCheckoutEndpoint, { method: 'POST' });
+          const data = await res.json();
+          if (res.ok && data.url) {
+            window.location.href = data.url;
+            return;
+          }
+          alert(data.error || 'Checkout is temporarily unavailable. Please try again.');
+        } catch {
+          alert('Network error starting Stripe checkout. Please try again.');
+        } finally {
+          el.dataset.loading = '0';
+          el.textContent = originalText;
+        }
+      });
+      return;
+    }
     if (url && url !== '#pricing') {
       el.setAttribute('href', url);
       el.setAttribute('target', '_blank');
