@@ -6,7 +6,7 @@
 window.CODEMOTION_CONFIG = {
   gumroadCoreUrl: '#pricing',       // Replace with: https://yourname.gumroad.com/l/codemotion-engine?variant=Core+Pack
   gumroadOperatorUrl: '#pricing',   // Replace with: https://yourname.gumroad.com/l/codemotion-engine?variant=Operator+Studio
-  githubLiteUrl: 'https://github.com/caioalmeidasilvagamer-dev', // Update to /code-motion-lite once pushed
+  githubLiteUrl: 'https://github.com/caioalmeidasilvagamer-dev/code-motion-lite',
   githubProfileUrl: 'https://github.com/caioalmeidasilvagamer-dev',
   instagramUrl: 'https://www.instagram.com/caiodevtec/',
   instagramHandle: '@caiodevtec',
