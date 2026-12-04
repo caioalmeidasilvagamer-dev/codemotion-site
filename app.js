@@ -31,18 +31,25 @@
       tc: '16.8s · 30FPS',
     },
     mech3d: {
-      src: './videos/mech3d.mp4',
-      poster: './assets/mech3d-core.jpg',
-      label: 'CH_02 // MECH_3D_PBR',
-      hud: '3D_PBR // 1080×1920',
-      tc: '16.6s · 30FPS',
+      src: './videos/yt-earth-gold.mp4',
+      poster: './assets/posters/yt-earth-gold.jpg',
+      label: 'CH_02 // EARTH_GOLD_3D',
+      hud: '3D_PBR // 7.6 MILES',
+      tc: '51.0s · FULL SHORT',
     },
     desm3d: {
-      src: './videos/desmontando3d.mp4',
-      poster: './assets/desm3d-airfryer.jpg',
-      label: 'CH_03 // EXPLAINER_3D',
-      hud: 'LOWPOLY // 1080×1920',
-      tc: '18.0s · 30FPS',
+      src: './videos/yt-air-fryer.mp4',
+      poster: './assets/posters/yt-air-fryer.jpg',
+      label: 'CH_03 // AIR_FRYER_3D',
+      hud: 'LOWPOLY // EXPLAINER',
+      tc: '2:16 · FULL SHORT',
+    },
+    airplane: {
+      src: './videos/yt-airplane-hole.mp4',
+      poster: './assets/posters/yt-airplane-hole.jpg',
+      label: 'CH_04 // AIRPLANE_PSI',
+      hud: '3D_PBR // 8.6 PSI',
+      tc: '43.0s · FULL SHORT',
     },
   };
 
@@ -118,6 +125,34 @@
       pauseAllDemoVideos(null);
       tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
       panels.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-panel') === id));
+    });
+  });
+
+  // 3B. Reel Archive Play Buttons & Style Filter
+  document.querySelectorAll('.reel-play').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const wrap = btn.closest('.reel-card__media');
+      const vid = wrap && wrap.querySelector('video');
+      if (!vid) return;
+      pauseAllDemoVideos(vid);
+      wrap.classList.add('is-playing');
+      vid.controls = true;
+      vid.muted = false;
+      vid.play().catch(() => {});
+    });
+  });
+
+  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  const reelCards = Array.from(document.querySelectorAll('.reel-card'));
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-filter');
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      pauseAllDemoVideos(null);
+      reelCards.forEach((card) => {
+        const show = cat === 'all' || card.getAttribute('data-cat') === cat;
+        card.classList.toggle('is-hidden', !show);
+      });
     });
   });
 
