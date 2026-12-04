@@ -4,8 +4,7 @@
   // 1. Apply 1-file config URLs
   const cfg = window.CODEMOTION_CONFIG || {};
   const map = {
-    core: cfg.gumroadCoreUrl,
-    operator: cfg.gumroadOperatorUrl,
+    studio: cfg.gumroadStudioUrl || cfg.gumroadOperatorUrl,
     lite: cfg.githubLiteUrl,
     githubProfile: cfg.githubProfileUrl,
     instagram: cfg.instagramUrl,

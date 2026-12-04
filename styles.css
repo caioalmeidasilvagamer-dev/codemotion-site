@@ -1038,6 +1038,13 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
   line-height: 0.9;
 }
 .tier-col--op .tier-price strong { color: var(--acid); }
+.tier-price del {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--magenta);
+  text-decoration: line-through;
+}
 .tier-price span {
   font-family: var(--font-mono);
   font-size: 0.74rem;
@@ -1261,7 +1268,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
   .reel-card { border-right: 1px solid var(--line-dark); }
   .reel-card:nth-child(2n) { border-right: 1px solid var(--line-dark); }
   .reel-card:nth-child(3n) { border-right: 0; }
-  .tiers-grid { grid-template-columns: repeat(3, 1fr); }
+  .tiers-grid { grid-template-columns: 0.85fr 1.15fr; }
   .tier-col { border-bottom: 0; border-right: 1px solid var(--line-light-strong); }
   .tier-col:last-child { border-right: 0; }
   .dossier { grid-template-columns: 300px 1fr; }
