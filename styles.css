@@ -513,10 +513,29 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
   background: var(--void);
   overflow: hidden;
 }
-.monitor-viewport img {
+.monitor-viewport img,
+.monitor-viewport video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+}
+.mute-btn {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--line-dark-strong);
+  background: var(--void);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 100ms steps(2), color 100ms steps(2);
+}
+.mute-btn[aria-pressed="true"] {
+  background: var(--acid);
+  border-color: var(--acid);
+  color: var(--void);
 }
 .monitor-scan {
   position: absolute;
@@ -670,7 +689,17 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
   aspect-ratio: 9 / 16;
   overflow: hidden;
 }
-.eng-frame img { width: 100%; height: 100%; object-fit: cover; }
+.eng-frame img,
+.eng-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.eng-video-16x9 {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1.5px solid var(--ink-light);
+  background: var(--void);
+  display: block;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
 
 .eng-wide {
   background: var(--void);

@@ -100,26 +100,27 @@
           </div>
         </div>
 
-        <!-- Right: Broadcast Signal Monitor -->
+        <!-- Right: Broadcast Signal Monitor (Live Playable MP4s) -->
         <aside class="hero-right" aria-label="Live engine output monitor">
           <div class="monitor-bar">
-            <span class="monitor-bar__rec"><span class="rec-sq" aria-hidden="true"></span>SIGNAL_LOCKED</span>
-            <span id="mon-label">CH_02 // MECH_3D_PBR</span>
+            <span class="monitor-bar__rec"><span class="rec-sq" aria-hidden="true"></span>LIVE_SIGNAL</span>
+            <span id="mon-label">CH_01 // MOTION_UI_v4</span>
+            <button type="button" class="mute-btn" id="mon-mute" aria-pressed="false">AUDIO: OFF</button>
           </div>
 
           <div class="monitor-stage">
             <div class="monitor-viewport" id="mon-viewport">
-              <img id="mon-img" src="./assets/mech3d-core.jpg" width="540" height="960" alt="Mech 3D photorealistic 8K Earth molten gold core cutaway rendered locally in WebGL" />
+              <video id="mon-video" src="./videos/motion-ui.mp4" poster="./assets/motion-alpha.jpg" autoplay muted loop playsinline preload="metadata"></video>
               <div class="monitor-scan" aria-hidden="true"></div>
               <div class="monitor-static" aria-hidden="true"></div>
-              <span class="monitor-hud-tl" id="mon-hud">3D_PBR // 1080×1920</span>
-              <span class="monitor-hud-br" id="mon-tc">TC 00:00:05:27</span>
+              <span class="monitor-hud-tl" id="mon-hud">WEBGL2 // 1080×1920</span>
+              <span class="monitor-hud-br" id="mon-tc">16.8s · 30FPS</span>
             </div>
           </div>
 
           <div class="channel-bar" role="group" aria-label="Switch monitor preview channel">
-            <button type="button" class="ch-btn" data-ch="motion" aria-pressed="false">CH01 · MOTION</button>
-            <button type="button" class="ch-btn" data-ch="mech3d" aria-pressed="true">CH02 · MECH 3D</button>
+            <button type="button" class="ch-btn" data-ch="motion" aria-pressed="true">CH01 · MOTION</button>
+            <button type="button" class="ch-btn" data-ch="mech3d" aria-pressed="false">CH02 · MECH 3D</button>
             <button type="button" class="ch-btn" data-ch="desm3d" aria-pressed="false">CH03 · LOWPOLY</button>
           </div>
         </aside>
@@ -153,13 +154,13 @@
           <div class="eng-media-col">
             <div class="eng-frames">
               <div class="eng-frame">
-                <img src="./assets/motion-cards.jpg" width="540" height="960" loading="lazy" alt="Motion UI v4 code-built editorial 3D cards render" />
+                <video class="demo-video" src="./videos/motion-ui.mp4" poster="./assets/motion-cards.jpg" controls playsinline loop preload="metadata"></video>
               </div>
               <div class="eng-frame">
                 <img src="./assets/motion-4k.jpg" width="540" height="960" loading="lazy" alt="Motion UI v4 3D floating smartphone over clouds rendering 4K UHD" />
               </div>
             </div>
-            <p class="eng-caption">// RAW 1080×1920 WEBGL2 CAPTURE · 12-SUBFRAME GPU MOTION BLUR</p>
+            <p class="eng-caption">// PRESS PLAY FOR SYNCED VO + 30 SFX · 12-SUBFRAME GPU MOTION BLUR</p>
           </div>
           <div class="eng-spec-col">
             <span class="eng-badge eng-badge--free">FREE LITE (MIT) + ALL PAID PACKS</span>
@@ -188,13 +189,13 @@
           <div class="eng-media-col">
             <div class="eng-frames">
               <div class="eng-frame">
-                <img src="./assets/mech3d-core.jpg" width="540" height="960" loading="lazy" alt="Mech 3D Earth 90-degree core cutaway with HDRI lighting" />
+                <video class="demo-video" src="./videos/mech3d.mp4" poster="./assets/mech3d-core.jpg" controls playsinline loop preload="metadata"></video>
               </div>
               <div class="eng-frame">
                 <img src="./assets/mech3d-street.jpg" width="540" height="960" loading="lazy" alt="Mech 3D reflective metallic gold flooded urban street scene" />
               </div>
             </div>
-            <p class="eng-caption">// RAW CAPTURES FROM BUNDLED 8K EARTH &amp; GOLD CORE EXAMPLE</p>
+            <p class="eng-caption">// LIVE RENDER FROM BUNDLED 8K EARTH &amp; GOLD CORE EXAMPLE (WITH AUDIO)</p>
           </div>
           <div class="eng-spec-col">
             <span class="eng-badge">CORE PACK ($29) + OPERATOR ($49)</span>
@@ -223,13 +224,13 @@
           <div class="eng-media-col">
             <div class="eng-frames">
               <div class="eng-frame">
-                <img src="./assets/desm3d-kitchen.jpg" width="540" height="960" loading="lazy" alt="Explainer 3D bright sunny kitchen scene with articulated low-poly character" />
+                <video class="demo-video" src="./videos/desmontando3d.mp4" poster="./assets/desm3d-airfryer.jpg" controls playsinline loop preload="metadata"></video>
               </div>
               <div class="eng-frame">
-                <img src="./assets/desm3d-airfryer.jpg" width="540" height="960" loading="lazy" alt="Explainer 3D Air Fryer cutaway with glowing temperature HUD and crispy fries" />
+                <img src="./assets/desm3d-kitchen.jpg" width="540" height="960" loading="lazy" alt="Explainer 3D bright sunny kitchen scene with articulated low-poly character" />
               </div>
             </div>
-            <p class="eng-caption">// RAW CAPTURES FROM BUNDLED AIR FRYER CUTAWAY EXAMPLE</p>
+            <p class="eng-caption">// LIVE RENDER FROM BUNDLED AIR FRYER EXAMPLE (MASCOT + VHS REWIND)</p>
           </div>
           <div class="eng-spec-col">
             <span class="eng-badge">CORE PACK ($29) + OPERATOR ($49)</span>
@@ -256,20 +257,17 @@
         <!-- 04: Low-Poly 16:9 -->
         <article class="eng-panel" data-panel="lowpoly" role="tabpanel">
           <div class="eng-media-col">
+            <video class="eng-video-16x9 demo-video" src="./videos/lowpoly16x9.mp4" poster="./assets/lowpoly-poster.jpg" controls playsinline loop preload="metadata"></video>
             <div class="eng-wide">
-              <div class="sec-index" style="margin-bottom:0.5rem">[16:9 // HORIZONTAL CUTSCENE ENGINE]</div>
-              <h3 style="margin:0 0 0.65rem;font-family:var(--font-display);font-size:1.5rem;text-transform:uppercase;">PS2 / GTA-Style 3D Cutscene Studio</h3>
-              <p style="margin:0;color:var(--ink-dark-muted);font-size:0.92rem;">
-                Built for long-form horizontal YouTube stories, reconstructions, and dark-comedy dialogue cutscenes — bundled with the full source of our commercial <code>sales-reel</code> &amp; <code>showcase</code> presets.
-              </p>
-              <div class="eng-wide__grid">
+              <div class="sec-index" style="margin-bottom:0.5rem">[16:9 // PS2 / GTA CUTSCENE ENGINE]</div>
+              <div class="eng-wide__grid" style="margin-top:0.5rem">
                 <div class="eng-wide__cell"><strong>FORMAT</strong>1920×1080 (16:9)</div>
-                <div class="eng-wide__cell"><strong>AUDIO</strong>Multi-voice batch mixer</div>
-                <div class="eng-wide__cell"><strong>FOLEY</strong>Procedural auto-foley</div>
-                <div class="eng-wide__cell"><strong>PRESETS</strong>Sales Reel + 11 WAV SFX</div>
+                <div class="eng-wide__cell"><strong>AUDIO</strong>Multi-voice + lip-sync</div>
+                <div class="eng-wide__cell"><strong>FOLEY</strong>23 auto-placed SFX</div>
+                <div class="eng-wide__cell"><strong>PRESETS</strong>Sales Reel + 11 WAVs</div>
               </div>
             </div>
-            <p class="eng-caption">// OPERATOR STUDIO ($49) EXCLUSIVE · INCLUDES AGENCY LICENSE</p>
+            <p class="eng-caption">// LIVE 16:9 PS2 CUTSCENE RENDER (7-DISTRICT WORLD + AUTO-FOLEY)</p>
           </div>
           <div class="eng-spec-col">
             <span class="eng-badge">OPERATOR STUDIO ($49) EXCLUSIVE</span>

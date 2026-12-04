@@ -21,61 +21,101 @@
   const igLabel = document.getElementById('ig-handle');
   if (igLabel && cfg.instagramHandle) igLabel.textContent = cfg.instagramHandle.toUpperCase();
 
-  // 2. Broadcast CRT Channel Switcher (with authentic TV static zap!)
+  // 2. Broadcast CRT Live Video Channel Switcher + Mute Toggle
   const CHANNELS = {
     motion: {
-      src: './assets/motion-alpha.jpg',
-      alt: 'Motion UI v4 real 3D floating glass cards and alpha overlay render',
+      src: './videos/motion-ui.mp4',
+      poster: './assets/motion-alpha.jpg',
       label: 'CH_01 // MOTION_UI_v4',
       hud: 'WEBGL2 // 1080×1920',
-      tc: 'TC 00:00:09:15',
+      tc: '16.8s · 30FPS',
     },
     mech3d: {
-      src: './assets/mech3d-core.jpg',
-      alt: 'Mech 3D photorealistic 8K Earth molten gold core cutaway rendered locally',
+      src: './videos/mech3d.mp4',
+      poster: './assets/mech3d-core.jpg',
       label: 'CH_02 // MECH_3D_PBR',
       hud: '3D_PBR // 1080×1920',
-      tc: 'TC 00:00:05:27',
+      tc: '16.6s · 30FPS',
     },
     desm3d: {
-      src: './assets/desm3d-airfryer.jpg',
-      alt: 'Explainer 3D low-poly Air Fryer cutaway with temperature HUD and captions',
+      src: './videos/desmontando3d.mp4',
+      poster: './assets/desm3d-airfryer.jpg',
       label: 'CH_03 // EXPLAINER_3D',
       hud: 'LOWPOLY // 1080×1920',
-      tc: 'TC 00:00:38:00',
+      tc: '18.0s · 30FPS',
     },
   };
 
   const vp = document.getElementById('mon-viewport');
-  const monImg = document.getElementById('mon-img');
+  const monVideo = document.getElementById('mon-video');
   const monLabel = document.getElementById('mon-label');
   const monHud = document.getElementById('mon-hud');
   const monTc = document.getElementById('mon-tc');
+  const muteBtn = document.getElementById('mon-mute');
   const chBtns = Array.from(document.querySelectorAll('.ch-btn'));
+  const demoVideos = Array.from(document.querySelectorAll('.demo-video'));
+
+  function pauseAllDemoVideos(except) {
+    demoVideos.forEach((v) => {
+      if (v !== except && !v.paused) v.pause();
+    });
+  }
+
+  if (muteBtn && monVideo) {
+    muteBtn.addEventListener('click', () => {
+      monVideo.muted = !monVideo.muted;
+      const unmuted = !monVideo.muted;
+      muteBtn.setAttribute('aria-pressed', String(unmuted));
+      muteBtn.textContent = unmuted ? 'AUDIO: ON' : 'AUDIO: OFF';
+      if (unmuted) {
+        pauseAllDemoVideos(null);
+        monVideo.play().catch(() => {});
+      }
+    });
+  }
 
   chBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.getAttribute('data-ch');
       const data = CHANNELS[key];
-      if (!data || !monImg) return;
+      if (!data || !monVideo) return;
       chBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       vp.classList.remove('is-switching');
       void vp.offsetWidth;
       vp.classList.add('is-switching');
-      monImg.src = data.src;
-      monImg.alt = data.alt;
+      const keepMuted = monVideo.muted;
+      monVideo.poster = data.poster;
+      monVideo.src = data.src;
+      monVideo.muted = keepMuted;
+      monVideo.currentTime = 0;
+      monVideo.play().catch(() => {});
       if (monLabel) monLabel.textContent = data.label;
       if (monHud) monHud.textContent = data.hud;
       if (monTc) monTc.textContent = data.tc;
     });
   });
 
-  // 3. Engine Tabs Inspector
+  // Pause hero audio if a tab demo video starts playing
+  demoVideos.forEach((vid) => {
+    vid.addEventListener('play', () => {
+      pauseAllDemoVideos(vid);
+      if (monVideo && !monVideo.muted) {
+        monVideo.muted = true;
+        if (muteBtn) {
+          muteBtn.setAttribute('aria-pressed', 'false');
+          muteBtn.textContent = 'AUDIO: OFF';
+        }
+      }
+    });
+  });
+
+  // 3. Engine Tabs Inspector (pauses hidden tab videos cleanly)
   const tabs = Array.from(document.querySelectorAll('.eng-tab'));
   const panels = Array.from(document.querySelectorAll('.eng-panel'));
   tabs.forEach((t) => {
     t.addEventListener('click', () => {
       const id = t.getAttribute('data-tab');
+      pauseAllDemoVideos(null);
       tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
       panels.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-panel') === id));
     });
