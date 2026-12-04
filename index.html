@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CODEMOTION // 4 Code-Rendered Video Engines — by Caio Almeida (@caiodevtec)</title>
+  <meta name="description" content="Render studio-grade motion graphics, photorealistic 3D cutaways, and low-poly explainers 100% in code. Works with Codex, OpenCode, Antigravity, OpenBot, Cursor, Claude Code & CLI." />
+  <meta property="og:title" content="CODEMOTION ENGINE // Pure Code 3D & Motion Video Studios" />
+  <meta property="og:description" content="4 local code-rendered video engines by Caio Almeida (@caiodevtec). Zero After Effects. Zero AI video credits. No Claude Code subscription required." />
+  <meta property="og:image" content="./assets/og-cover.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050507'/%3E%3Crect width='32' height='4' fill='%2300F0FF'/%3E%3Crect y='28' width='32' height='4' fill='%23FF1E8E'/%3E%3Cpath d='M8 11l6 5-6 5M16 21h8' stroke='%2322FF66' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- SMPTE Broadcast Color Bars -->
+  <div class="smpte-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- Brutalist Broadcast Marquee Ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>// NO_AFTER_EFFECTS</span>
+      <span>// NO_CLAUDE_CODE_REQUIRED</span>
+      <span>// ZERO_AI_VIDEO_CREDITS</span>
+      <span>// ZERO_NPM_INSTALL</span>
+      <span>// LOCAL_WEBGL2_4K_+_ALPHA</span>
+      <span>// BUILT_BY_CAIO_ALMEIDA_@CAIODEVTEC</span>
+      <span>// NO_AFTER_EFFECTS</span>
+      <span>// NO_CLAUDE_CODE_REQUIRED</span>
+      <span>// ZERO_AI_VIDEO_CREDITS</span>
+      <span>// ZERO_NPM_INSTALL</span>
+      <span>// LOCAL_WEBGL2_4K_+_ALPHA</span>
+      <span>// BUILT_BY_CAIO_ALMEIDA_@CAIODEVTEC</span>
+    </div>
+  </div>
+
+  <!-- Architectural 1px Table Header -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="topbar__brand" href="#hero" aria-label="CodeMotion Engine home">
+        <img class="topbar__avatar" src="./assets/caio-avatar.jpg" width="28" height="28" alt="Caio Almeida avatar" />
+        <span>CODEMOTION<em>.ENGINE</em></span>
+      </a>
+      <nav class="topbar__nav" aria-label="Primary navigation">
+        <a href="#engines">01_Engines</a>
+        <a href="#pipeline">02_Pipeline</a>
+        <a href="#pricing">03_Tiers</a>
+        <a href="#creator">04_Dossier</a>
+        <a href="#faq">05_FAQ</a>
+      </nav>
+      <a class="topbar__cta" href="#pricing">GET PACK $29+ ↗</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECTION 1: HERO (VOID GRID + CRT SIGNAL MONITOR) -->
+    <section id="hero" class="grid-bg">
+      <div class="frame hero-grid">
+        <div class="hero-left">
+          <div class="hero-meta">
+            <span>[SYS::CODEMOTION_v4] // OPEN SKILL.MD + CLI</span>
+            <span class="smpte-mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+
+          <h1 class="hero-title">
+            VIDEO STUDIOS<br>
+            BUILT IN <span class="glitch" data-text="PURE CODE">PURE CODE</span>
+          </h1>
+
+          <p class="hero-sub">
+            Drop one <code>SKILL.md</code> into your coding agent — or run standalone in the terminal.
+            Render crisp <strong>1080×1920, 4K UHD, and transparent <code>--alpha</code></strong> motion graphics &amp; 3D explainers locally on a normal laptop.
+            <strong>Zero After Effects. Zero AI video credits. No Claude Code subscription required.</strong>
+          </p>
+
+          <div class="agent-matrix" aria-label="Compatible agents">
+            <span class="is-flag">No Claude Lock-In</span>
+            <span>Codex</span>
+            <span>OpenCode</span>
+            <span>Antigravity</span>
+            <span>OpenBot</span>
+            <span>Cursor</span>
+            <span>Claude Code</span>
+            <span>Plain CLI</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn--acid" href="#pricing">Choose Studio Pack →</a>
+            <a class="btn btn--wire-dark" href="https://github.com/caioalmeidasilvagamer-dev" data-link="lite">Download Free MIT Lite ↗</a>
+          </div>
+
+          <div class="hero-telemetry">
+            <div>RUNTIME<strong>Node 22 + Chrome + FFmpeg</strong></div>
+            <div>DEPENDENCIES<strong>0 npm packages</strong></div>
+            <div>RENDER COST<strong>$0 / video forever</strong></div>
+            <div>AUDIO SYNC<strong>0.0ms · -14 LUFS</strong></div>
+          </div>
+        </div>
+
+        <!-- Right: Broadcast Signal Monitor -->
+        <aside class="hero-right" aria-label="Live engine output monitor">
+          <div class="monitor-bar">
+            <span class="monitor-bar__rec"><span class="rec-sq" aria-hidden="true"></span>SIGNAL_LOCKED</span>
+            <span id="mon-label">CH_02 // MECH_3D_PBR</span>
+          </div>
+
+          <div class="monitor-stage">
+            <div class="monitor-viewport" id="mon-viewport">
+              <img id="mon-img" src="./assets/mech3d-core.jpg" width="540" height="960" alt="Mech 3D photorealistic 8K Earth molten gold core cutaway rendered locally in WebGL" />
+              <div class="monitor-scan" aria-hidden="true"></div>
+              <div class="monitor-static" aria-hidden="true"></div>
+              <span class="monitor-hud-tl" id="mon-hud">3D_PBR // 1080×1920</span>
+              <span class="monitor-hud-br" id="mon-tc">TC 00:00:05:27</span>
+            </div>
+          </div>
+
+          <div class="channel-bar" role="group" aria-label="Switch monitor preview channel">
+            <button type="button" class="ch-btn" data-ch="motion" aria-pressed="false">CH01 · MOTION</button>
+            <button type="button" class="ch-btn" data-ch="mech3d" aria-pressed="true">CH02 · MECH 3D</button>
+            <button type="button" class="ch-btn" data-ch="desm3d" aria-pressed="false">CH03 · LOWPOLY</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="smpte-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- SECTION 2: 4 ENGINES INSPECTOR (INDUSTRIAL CONCRETE) -->
+    <section id="engines" class="concrete-bg">
+      <div class="frame">
+        <header class="sec-head">
+          <div>
+            <div class="sec-index">[01 // OUTPUT_SPEC · 4 ENGINES]</div>
+            <h2 class="sec-title">REAL LOCAL RENDERS.<br>ZERO AI WARPING.</h2>
+          </div>
+          <p class="sec-sub">
+            Every frame below was captured directly from headless Chrome WebGL2 and piped to FFmpeg — zero stock footage, zero monthly video credits, zero warped typography.
+          </p>
+        </header>
+
+        <div class="tab-strip" role="tablist" aria-label="Video engine modules">
+          <button type="button" class="eng-tab" role="tab" data-tab="motion" aria-selected="true">01 // MOTION_UI_v4</button>
+          <button type="button" class="eng-tab" role="tab" data-tab="mech3d" aria-selected="false">02 // MECH_3D_PBR</button>
+          <button type="button" class="eng-tab" role="tab" data-tab="desm3d" aria-selected="false">03 // EXPLAINER_3D</button>
+          <button type="button" class="eng-tab" role="tab" data-tab="lowpoly" aria-selected="false">04 // LOWPOLY_16:9</button>
+        </div>
+
+        <!-- 01: Motion UI -->
+        <article class="eng-panel is-active" data-panel="motion" role="tabpanel">
+          <div class="eng-media-col">
+            <div class="eng-frames">
+              <div class="eng-frame">
+                <img src="./assets/motion-cards.jpg" width="540" height="960" loading="lazy" alt="Motion UI v4 code-built editorial 3D cards render" />
+              </div>
+              <div class="eng-frame">
+                <img src="./assets/motion-4k.jpg" width="540" height="960" loading="lazy" alt="Motion UI v4 3D floating smartphone over clouds rendering 4K UHD" />
+              </div>
+            </div>
+            <p class="eng-caption">// RAW 1080×1920 WEBGL2 CAPTURE · 12-SUBFRAME GPU MOTION BLUR</p>
+          </div>
+          <div class="eng-spec-col">
+            <span class="eng-badge eng-badge--free">FREE LITE (MIT) + ALL PAID PACKS</span>
+            <h3>Motion UI v4 — Editorial Cinema 3D</h3>
+            <p>
+              Built for SaaS launches, tech reels, faceless finance/editorial channels, and transparent B-roll overlays for CapCut, Premiere, or DaVinci Resolve.
+            </p>
+            <ul class="spec-list">
+              <li>WebGL2 3D panel stage with 8-tap optical rack-focus bokeh</li>
+              <li>GPU RGBA16F 12-subframe / 180° shutter motion blur</li>
+              <li>0.0ms word-locked audio sync &amp; <code>-14 LUFS</code> mastering</li>
+              <li>Export 9:16, 16:9, 4K UHD, or transparent ProRes 4444 (<code>--alpha</code>)</li>
+            </ul>
+            <div class="cmd-box">
+              <div class="cmd-box__top">
+                <span>&gt;_ SAMPLE AGENT PROMPT</span>
+                <button type="button" class="copy-btn" data-copy="p-motion">COPY</button>
+              </div>
+              <div class="cmd-box__body" id="p-motion">Use the code-motion-engine skill (motion-ui) to build a 16-second 9:16 editorial reel explaining why local code rendering beats monthly AI video credits. QA stills first, then export 1080x1920 MP4 with synced SFX.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02: Mech 3D -->
+        <article class="eng-panel" data-panel="mech3d" role="tabpanel">
+          <div class="eng-media-col">
+            <div class="eng-frames">
+              <div class="eng-frame">
+                <img src="./assets/mech3d-core.jpg" width="540" height="960" loading="lazy" alt="Mech 3D Earth 90-degree core cutaway with HDRI lighting" />
+              </div>
+              <div class="eng-frame">
+                <img src="./assets/mech3d-street.jpg" width="540" height="960" loading="lazy" alt="Mech 3D reflective metallic gold flooded urban street scene" />
+              </div>
+            </div>
+            <p class="eng-caption">// RAW CAPTURES FROM BUNDLED 8K EARTH &amp; GOLD CORE EXAMPLE</p>
+          </div>
+          <div class="eng-spec-col">
+            <span class="eng-badge">CORE PACK ($29) + OPERATOR ($49)</span>
+            <h3>Mech 3D — Science &amp; Mechanical Cutaways</h3>
+            <p>
+              High-retention vertical 3D cutaway engine engineered for science facts, engineering breakdowns, and viral "what if" explainers.
+            </p>
+            <ul class="spec-list">
+              <li>Three.js PBR metals, Poly Haven HDRI skies &amp; volumetric core glow</li>
+              <li>Built-in mandatory Stills-First QA Gate (auto-scores framing &amp; light)</li>
+              <li>Kinetic white/yellow punchline captions synced to narration words</li>
+              <li>Ships with complete runnable 8K Earth &amp; Gold Core example</li>
+            </ul>
+            <div class="cmd-box">
+              <div class="cmd-box__top">
+                <span>&gt;_ SAMPLE AGENT PROMPT</span>
+                <button type="button" class="copy-btn" data-copy="p-mech">COPY</button>
+              </div>
+              <div class="cmd-box__body" id="p-mech">Use code-motion-engine (zack-mech3d) to create a 20-second 9:16 mechanical cutaway showing how a jet turbine compresses air. Run the mandatory stills QA gate before final 30fps MP4 capture.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03: Explainer 3D -->
+        <article class="eng-panel" data-panel="desm3d" role="tabpanel">
+          <div class="eng-media-col">
+            <div class="eng-frames">
+              <div class="eng-frame">
+                <img src="./assets/desm3d-kitchen.jpg" width="540" height="960" loading="lazy" alt="Explainer 3D bright sunny kitchen scene with articulated low-poly character" />
+              </div>
+              <div class="eng-frame">
+                <img src="./assets/desm3d-airfryer.jpg" width="540" height="960" loading="lazy" alt="Explainer 3D Air Fryer cutaway with glowing temperature HUD and crispy fries" />
+              </div>
+            </div>
+            <p class="eng-caption">// RAW CAPTURES FROM BUNDLED AIR FRYER CUTAWAY EXAMPLE</p>
+          </div>
+          <div class="eng-spec-col">
+            <span class="eng-badge">CORE PACK ($29) + OPERATOR ($49)</span>
+            <h3>Explainer 3D — Continuous Low-Poly World</h3>
+            <p>
+              Zero-cut continuous camera storytelling in a faceted low-poly world — built for "how everyday machines work" Shorts &amp; Reels.
+            </p>
+            <ul class="spec-list">
+              <li>Articulated low-poly mascot rig with path locomotion &amp; expressions</li>
+              <li>3-tier HUD: top status cards, yellow technical term pulses, 1-word captions</li>
+              <li>3D airflow/vortex arrows, VFX particles &amp; true backwards VHS rewind</li>
+              <li>Ships with complete runnable Air Fryer cutaway example</li>
+            </ul>
+            <div class="cmd-box">
+              <div class="cmd-box__top">
+                <span>&gt;_ SAMPLE AGENT PROMPT</span>
+                <button type="button" class="copy-btn" data-copy="p-desm">COPY</button>
+              </div>
+              <div class="cmd-box__body" id="p-desm">Use code-motion-engine (desmontando-3d) to build a continuous 0-cut explainer showing how an espresso machine builds 9 bars of pressure, with top pressure HUD, yellow cutaway highlights, and 1-word captions.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04: Low-Poly 16:9 -->
+        <article class="eng-panel" data-panel="lowpoly" role="tabpanel">
+          <div class="eng-media-col">
+            <div class="eng-wide">
+              <div class="sec-index" style="margin-bottom:0.5rem">[16:9 // HORIZONTAL CUTSCENE ENGINE]</div>
+              <h3 style="margin:0 0 0.65rem;font-family:var(--font-display);font-size:1.5rem;text-transform:uppercase;">PS2 / GTA-Style 3D Cutscene Studio</h3>
+              <p style="margin:0;color:var(--ink-dark-muted);font-size:0.92rem;">
+                Built for long-form horizontal YouTube stories, reconstructions, and dark-comedy dialogue cutscenes — bundled with the full source of our commercial <code>sales-reel</code> &amp; <code>showcase</code> presets.
+              </p>
+              <div class="eng-wide__grid">
+                <div class="eng-wide__cell"><strong>FORMAT</strong>1920×1080 (16:9)</div>
+                <div class="eng-wide__cell"><strong>AUDIO</strong>Multi-voice batch mixer</div>
+                <div class="eng-wide__cell"><strong>FOLEY</strong>Procedural auto-foley</div>
+                <div class="eng-wide__cell"><strong>PRESETS</strong>Sales Reel + 11 WAV SFX</div>
+              </div>
+            </div>
+            <p class="eng-caption">// OPERATOR STUDIO ($49) EXCLUSIVE · INCLUDES AGENCY LICENSE</p>
+          </div>
+          <div class="eng-spec-col">
+            <span class="eng-badge">OPERATOR STUDIO ($49) EXCLUSIVE</span>
+            <h3>Low-Poly Story 16:9 + Commercial Sales Reel</h3>
+            <p>
+              Expand beyond vertical Shorts into horizontal YouTube storytelling and high-converting SaaS/client launch reels.
+            </p>
+            <ul class="spec-list">
+              <li><code>lowpoly-story</code> 16:9 3D cutscene studio with scene camera grammar</li>
+              <li><code>multiVoice.js</code> batch dialogue mixer + <code>autoFoley.js</code> procedural SFX</li>
+              <li>Complete <code>motion-ui/sales-reel</code> template (16.8s commercial reel + 11 SFX)</li>
+              <li><code>motion-ui/showcase</code> multi-beat 3D preset library</li>
+            </ul>
+            <div class="cmd-box">
+              <div class="cmd-box__top">
+                <span>&gt;_ SAMPLE AGENT PROMPT</span>
+                <button type="button" class="copy-btn" data-copy="p-lowpoly">COPY</button>
+              </div>
+              <div class="cmd-box__body" id="p-lowpoly">Use code-motion-engine (lowpoly-story) to stage a 60-second 16:9 cutscene between two characters inside a late-night diner, build multi-voice audio + auto-foley, and render 1920x1080 MP4.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="smpte-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- SECTION 3: PIPELINE & BENCHMARK (VOID GRID) -->
+    <section id="pipeline" class="grid-bg">
+      <div class="frame">
+        <header class="sec-head">
+          <div>
+            <div class="sec-index">[02 // ARCHITECTURE · ZERO BLOAT]</div>
+            <h2 class="sec-title">UNZIP TO MP4 IN<br>3 TERMINAL STEPS</h2>
+          </div>
+          <p class="sec-sub">
+            Stop burning 100,000+ AI tokens fighting Three.js lighting, motion blur shaders, and FFmpeg capture loops from scratch.
+          </p>
+        </header>
+
+        <div class="steps-row">
+          <div class="step-cell">
+            <div class="step-num">01</div>
+            <h3>Install SKILL.md (30s)</h3>
+            <p>Auto-registers for Codex, OpenCode, Antigravity, OpenBot, Cursor, and Claude Code — then verifies Node 22+, Chrome, and FFmpeg.</p>
+            <code class="step-cmd">node scripts/doctor.mjs --smoke</code>
+          </div>
+          <div class="step-cell">
+            <div class="step-num">02</div>
+            <h3>Prompt Agent or CLI</h3>
+            <p>Pick an engine and topic. Free local <code>edge-tts</code> generates narration and exact word timestamps (<code>words.json</code>) automatically.</p>
+            <code class="step-cmd">node scripts/new-short.mjs motion-ui ./reel</code>
+          </div>
+          <div class="step-cell">
+            <div class="step-num">03</div>
+            <h3>Render Locally at $0</h3>
+            <p>Headless Chrome WebGL2 pipes exact deterministic frames straight into FFmpeg with 0.0ms synced <code>-14 LUFS</code> audio.</p>
+            <code class="step-cmd">--fps 30 --scale 1 --gpu --audio mix.wav</code>
+          </div>
+        </div>
+
+        <div class="bench-wrap">
+          <table class="bench-table" aria-label="Feature benchmark">
+            <thead>
+              <tr>
+                <th>SPECIFICATION</th>
+                <th>AI VIDEO CREDITS</th>
+                <th>CLAUDE-ONLY PDFs</th>
+                <th class="is-hl">CODEMOTION ENGINE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Real working 3D &amp; WebGL2 render engines included</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="is-hl">✓ 4 FULL ENGINES</td>
+              </tr>
+              <tr>
+                <td>No Claude Code subscription required</td>
+                <td>✓</td>
+                <td>—</td>
+                <td class="is-hl">✓ ANY AGENT + CLI</td>
+              </tr>
+              <tr>
+                <td>$0 per rendered video forever</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="is-hl">✓ 100% LOCAL</td>
+              </tr>
+              <tr>
+                <td>Pixel-sharp text &amp; UI (zero AI warping)</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="is-hl">✓ 2× WEBGL2</td>
+              </tr>
+              <tr>
+                <td>0.0ms word-synced SFX &amp; -14 LUFS mastering</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="is-hl">✓ BUILT-IN MIXER</td>
+              </tr>
+              <tr>
+                <td>Transparent ProRes 4444 (--alpha) overlays</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="is-hl">✓ 1 CLI FLAG</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="smpte-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- SECTION 4: ACCESS TIERS (CONCRETE 3-COLUMN GRID) -->
+    <section id="pricing" class="concrete-bg">
+      <div class="frame">
+        <header class="sec-head">
+          <div>
+            <div class="sec-index">[03 // ACCESS_TIERS · ONE-TIME]</div>
+            <h2 class="sec-title">PAY ONCE. RENDER<br>UNLIMITED VIDEOS.</h2>
+          </div>
+          <p class="sec-sub">
+            Verify your machine first with the free MIT Lite repo on GitHub, or unlock all commercial 3D &amp; motion engines in one instant ZIP.
+          </p>
+        </header>
+
+        <div class="tiers-grid">
+          <!-- Tier 01 -->
+          <article class="tier-col">
+            <span class="tier-kicker">TIER_01 // OPEN-CORE</span>
+            <h3>Lite Starter</h3>
+            <div class="tier-price">
+              <strong>$0</strong>
+              <span>MIT · GitHub</span>
+            </div>
+            <ul class="spec-list">
+              <li><strong>motion-ui</strong> core WebGL2 engine</li>
+              <li>Open <code>SKILL.md</code> (Codex, OpenCode, Cursor, Claude &amp; CLI)</li>
+              <li><code>install.sh</code> / <code>install.ps1</code> + <code>doctor.mjs --smoke</code></li>
+              <li><code>new-short.mjs</code> + free local <code>voice_edge.py</code></li>
+            </ul>
+            <a class="btn btn--wire-light btn--full" href="https://github.com/caioalmeidasilvagamer-dev" data-link="lite">Download Free MIT ↗</a>
+            <p class="tier-foot">Zero signup · Test your laptop first</p>
+          </article>
+
+          <!-- Tier 02 -->
+          <article class="tier-col">
+            <span class="tier-kicker">TIER_02 // CREATOR PACK</span>
+            <h3>Core Pack</h3>
+            <div class="tier-price">
+              <strong>$29</strong>
+              <span>USD · one-time</span>
+            </div>
+            <ul class="spec-list">
+              <li><strong>motion-ui v4</strong> (WebGL2 3D, bokeh, 4K &amp; <code>--alpha</code>)</li>
+              <li><strong>zack-mech3d</strong> + full 8K Earth cutaway example</li>
+              <li><strong>desmontando-3d</strong> + full Air Fryer cutaway example</li>
+              <li>Auto CC0 fetchers (Poly Haven PBR + Openverse SFX)</li>
+              <li><strong>Commercial Creator &amp; Client License</strong></li>
+            </ul>
+            <a class="btn btn--ink btn--full" href="#pricing" data-link="core">Get Core Pack — $29 →</a>
+            <p class="tier-foot">Instant ZIP via Gumroad · Zero watermarks</p>
+          </article>
+
+          <!-- Tier 03 (Inverted Void Dark) -->
+          <article class="tier-col tier-col--op">
+            <span class="tier-kicker">TIER_03 // FULL STACK · BEST VALUE</span>
+            <h3>Operator Studio</h3>
+            <div class="tier-price">
+              <strong>$49</strong>
+              <span>USD · one-time</span>
+            </div>
+            <ul class="spec-list">
+              <li><strong>Everything in Core Pack ($29)</strong></li>
+              <li><strong>lowpoly-story</strong> (16:9 PS2/GTA cutscene studio + multi-voice mixer + auto-foley)</li>
+              <li><strong>Commercial Sales Reel preset</strong> (exact 16.8s template + 11 WAV SFX)</li>
+              <li><strong>Motion UI 3D Showcase</strong> preset library</li>
+              <li><strong>Commercial Studio &amp; Agency License</strong></li>
+            </ul>
+            <a class="btn btn--acid btn--full" href="#pricing" data-link="operator">Get Operator Studio — $49 →</a>
+            <p class="tier-foot">Instant ZIP via Gumroad · Pay once forever</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="smpte-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- SECTION 5: CREATOR DOSSIER (SUBJECT_ID: @CAIODEVTEC) -->
+    <section id="creator" class="grid-bg">
+      <div class="frame dossier">
+        <div class="dossier-id">
+          <div class="dossier-photo-frame">
+            <img src="./assets/caio-avatar.jpg" width="170" height="170" loading="lazy" alt="Caio Almeida (@caiodevtec) glitch avatar" />
+          </div>
+          <span class="dossier-code">ID // @CAIODEVTEC</span>
+        </div>
+
+        <div class="dossier-main">
+          <div class="sec-index">[04 // CREATOR_DOSSIER · ZERO_LOCKIN]</div>
+          <h2>BUILT BY CAIO ALMEIDA — WITHOUT EVER PAYING FOR CLAUDE CODE.</h2>
+          <p>
+            I'm a self-taught indie developer building local automation and code-rendered video tools in public.
+            Most "3D AI video" packs hand you a static PDF and force you to buy a monthly Claude Code subscription.
+          </p>
+          <p>
+            <strong>I never even subscribed to Claude Code.</strong> I engineered all 4 working studios using
+            <strong>Codex, OpenCode, Antigravity, and OpenBot</strong> on a normal laptop — so everything ships on the open
+            <code>SKILL.md</code> standard + standalone Node CLI with zero vendor lock-in.
+          </p>
+          <div class="dossier-metrics">
+            <div><strong>44</strong>GitHub Repos</div>
+            <div><strong>500+</strong>Yearly Commits</div>
+            <div><strong>$0</strong>Paid API Keys</div>
+          </div>
+          <div class="dossier-links">
+            <a class="btn btn--wire-dark" href="https://github.com/caioalmeidasilvagamer-dev" data-link="githubProfile" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+            <a class="btn btn--wire-dark" href="https://www.instagram.com/caiodevtec/" data-link="instagram" target="_blank" rel="noopener noreferrer">Instagram @caiodevtec ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FAQ (RIGID 1px TABLE) -->
+    <section id="faq" class="grid-bg">
+      <div class="frame">
+        <header class="sec-head">
+          <div>
+            <div class="sec-index">[05 // SYS_FAQ]</div>
+            <h2 class="sec-title">TECHNICAL FAQ</h2>
+          </div>
+          <p class="sec-sub">Direct answers before you download.</p>
+        </header>
+
+        <div class="faq-table">
+          <div class="faq-row">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Do I need a Claude Code subscription to use CodeMotion?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a__in">
+              <strong>No.</strong> CodeMotion ships on the open <code>agentskills.io</code> <code>SKILL.md</code> standard with one-command installers for <strong>Codex, OpenCode, Antigravity, OpenBot, Cursor, and Claude Code</strong> — and every script runs standalone in your terminal without any AI agent.
+            </div></div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Do I need After Effects, Blender, an NVIDIA GPU, or paid API keys?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a__in">
+              No. Everything renders locally with Node.js 22+, Chrome/Chromium/Edge, and FFmpeg on macOS, Windows, or Linux. Narration uses free local <code>edge-tts</code>, and CC0 textures/SFX fetch from free Poly Haven and Openverse APIs.
+            </div></div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>What does "zero npm install" mean?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a__in">
+              The capture pipeline uses Node.js 22's built-in WebSocket client to drive Chrome DevTools Protocol (CDP) directly and bundles Three.js locally — zero 400 MB <code>node_modules</code> trees.
+            </div></div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Can I test compatibility on my laptop before paying?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a__in">
+              Yes — download the free MIT <strong>Lite Starter</strong> on GitHub and run <code>node scripts/doctor.mjs --smoke</code>. In under 30 seconds it verifies Node 22+, Chrome/Edge, FFmpeg, and executes a real headless WebGL2 smoke test.
+            </div></div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Can I use rendered videos for monetized channels and paying clients?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a__in">
+              Yes. Both Core ($29) and Operator ($49) include commercial rights for unlimited monetized channels, SaaS launches, and client work — with zero watermarks (or optional <code>?brand=YOURNAME</code>). Reselling the source engines themselves is not permitted.
+            </div></div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>How is the package delivered and what is the refund policy?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a__in">
+              Immediately after checkout on Gumroad you get a direct ZIP download with all engines, examples, scripts, docs, and your commercial license. Because it's an instant-download source-code pack, sales are final — run the free Lite <code>doctor.mjs --smoke</code> check first if you want to verify your setup.
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="smpte-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- FINAL CONVERSION BAND (CONCRETE) -->
+    <section class="concrete-bg">
+      <div class="frame final-band">
+        <div class="sec-index">[SIGNAL_LOCKED // OWN_YOUR_PIPELINE]</div>
+        <h2>STOP RENTING VIDEO CREDITS.<br>RENDER IN PURE CODE.</h2>
+        <div class="final-band__actions">
+          <a class="btn btn--acid" href="#pricing" data-link="operator">Get Operator Studio — $49 →</a>
+          <a class="btn btn--ink" href="#pricing" data-link="core">Get Core Pack — $29</a>
+          <a class="btn btn--wire-light" href="https://github.com/caioalmeidasilvagamer-dev" data-link="lite">Free MIT Lite ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>© 2026 CODEMOTION ENGINE // BUILT BY CAIO ALMEIDA (<span id="ig-handle">@CAIODEVTEC</span>)</div>
+      <div class="footer__links">
+        <a href="#engines">Engines</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#creator">Creator</a>
+        <a href="https://github.com/caioalmeidasilvagamer-dev" data-link="githubProfile" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.instagram.com/caiodevtec/" data-link="instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Checkout Strip -->
+  <div id="mobile-bar" class="mobile-bar" role="region" aria-label="Quick checkout bar">
+    <div class="mobile-bar__txt">
+      <strong>CODEMOTION STUDIO</strong>
+      <span>NO CLAUDE LOCK-IN · $29 / $49</span>
+    </div>
+    <a class="btn btn--acid" href="#pricing">GET PACK →</a>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
