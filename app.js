@@ -1,6 +1,43 @@
 (() => {
   'use strict';
 
+  // 0. Lightweight Privacy-Friendly Funnel Telemetry (UTM + clicks -> Vercel Runtime Logs)
+  const utm = (() => {
+    const q = new URLSearchParams(window.location.search);
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign'];
+    const data = {};
+    keys.forEach((k) => {
+      const v = q.get(k);
+      if (v) {
+        data[k] = v.slice(0, 64);
+        try { sessionStorage.setItem(`cm_${k}`, data[k]); } catch {}
+      } else {
+        try { data[k] = sessionStorage.getItem(`cm_${k}`) || ''; } catch { data[k] = ''; }
+      }
+    });
+    return data;
+  })();
+
+  function track(event, label = '') {
+    try {
+      const payload = JSON.stringify({
+        event,
+        label: String(label || '').slice(0, 64),
+        utm_source: utm.utm_source,
+        utm_medium: utm.utm_medium,
+        utm_campaign: utm.utm_campaign,
+        ref: (document.referrer || '').slice(0, 120),
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/track', new Blob([payload], { type: 'application/json' }));
+      } else {
+        fetch('/api/track', { method: 'POST', body: payload, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(() => {});
+      }
+    } catch {}
+  }
+
+  track('pageview', window.location.pathname);
+
   // 1. Apply 1-file config URLs & Direct Stripe Checkout handler
   const cfg = window.CODEMOTION_CONFIG || {};
   const map = {
@@ -18,6 +55,7 @@
         ev.preventDefault();
         if (el.dataset.loading === '1') return;
         const originalText = el.textContent;
+        track('click_studio', originalText.trim());
         el.dataset.loading = '1';
         el.textContent = 'OPENING STRIPE...';
         try {
@@ -27,8 +65,10 @@
             window.location.href = data.url;
             return;
           }
+          track('checkout_error', `http_${res.status}`);
           alert(data.error || 'Checkout is temporarily unavailable. Please try again.');
         } catch {
+          track('checkout_error', 'network');
           alert('Network error starting Stripe checkout. Please try again.');
         } finally {
           el.dataset.loading = '0';
@@ -36,6 +76,9 @@
         }
       });
       return;
+    }
+    if (key === 'lite') {
+      el.addEventListener('click', () => track('click_lite', el.textContent.trim()));
     }
     if (url && url !== '#pricing') {
       el.setAttribute('href', url);
@@ -111,6 +154,7 @@
       const key = btn.getAttribute('data-ch');
       const data = CHANNELS[key];
       if (!data || !monVideo) return;
+      track('play_channel', key);
       chBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       vp.classList.remove('is-switching');
       void vp.offsetWidth;
@@ -188,6 +232,7 @@
       if (!el) return;
       try {
         await navigator.clipboard.writeText(el.textContent.trim());
+        track('copy_prompt', btn.getAttribute('data-copy') || '');
         const old = btn.textContent;
         btn.textContent = 'COPIED ✓';
         setTimeout(() => { btn.textContent = old; }, 1500);

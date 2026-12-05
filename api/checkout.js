@@ -4,7 +4,7 @@ function getOrigin(request) {
   const host = request.headers.get('x-forwarded-host') || request.headers.get('host');
   const proto = request.headers.get('x-forwarded-proto') || 'https';
   if (host) return `${proto}://${host}`;
-  return process.env.SITE_URL || 'https://codemotion-site-indol.vercel.app';
+  return process.env.SITE_URL || 'https://codemotion-3d.vercel.app';
 }
 
 function buildInlineLineItems(origin) {
