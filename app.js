@@ -38,10 +38,16 @@
 
   track('pageview', window.location.pathname);
 
-  // 1. Apply 1-file config URLs & Direct Stripe Checkout handler
+  // 1. Apply 1-file config URLs & Checkout handler (Payhip direct or Stripe Serverless)
   const cfg = window.CODEMOTION_CONFIG || {};
+  const studioUrl =
+    cfg.checkoutMode === 'payhip'
+      ? cfg.payhipStudioUrl
+      : cfg.checkoutMode === 'stripe'
+        ? cfg.stripeCheckoutEndpoint
+        : cfg.gumroadStudioUrl;
   const map = {
-    studio: cfg.checkoutMode === 'stripe' ? cfg.stripeCheckoutEndpoint : cfg.gumroadStudioUrl,
+    studio: studioUrl,
     lite: cfg.githubLiteUrl,
     githubProfile: cfg.githubProfileUrl,
     instagram: cfg.instagramUrl,
@@ -75,6 +81,12 @@
           el.textContent = originalText;
         }
       });
+      return;
+    }
+    if (key === 'studio' && url) {
+      el.setAttribute('href', url);
+      el.removeAttribute('target');
+      el.addEventListener('click', () => track('click_studio', el.textContent.trim()));
       return;
     }
     if (key === 'lite') {
