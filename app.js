@@ -81,8 +81,8 @@
       src: './videos/bridge-film.mp4',
       poster: './assets/posters/bridge-film.jpg',
       label: 'CH_01 // 3D_BRIDGE_FILM',
-      hud: '3D_STORY // 22 CUTS',
-      tc: '54.3s · 30FPS',
+      hud: '3D_STORY // 19 CUTS',
+      tc: '64.1s · 30FPS',
     },
     mech3d: {
       src: './videos/yt-earth-gold.mp4',
