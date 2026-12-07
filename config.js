@@ -1,13 +1,13 @@
 /**
  * CodeMotion Engine — 1-File Link & Checkout Configuration
  * Built by Caio Almeida
- * Active checkout: Payhip (PayPal / Card)
+ * Active checkout: Gumroad (Card / PayPal / Apple Pay)
  */
 window.CODEMOTION_CONFIG = {
-  checkoutMode: 'payhip',
+  checkoutMode: 'gumroad',
   payhipStudioUrl: 'https://payhip.com/b/vwtU3',
   stripeCheckoutEndpoint: '/api/checkout',
-  gumroadStudioUrl: '',
+  gumroadStudioUrl: 'https://caiodevtec.gumroad.com/l/codemotion-engine?wanted=true',
   githubLiteUrl: 'https://github.com/caioalmeidasilvagamer-dev/code-motion-lite',
   githubProfileUrl: 'https://github.com/caioalmeidasilvagamer-dev',
   isConfigured: true,
