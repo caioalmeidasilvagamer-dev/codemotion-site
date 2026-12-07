@@ -7,7 +7,7 @@ window.CODEMOTION_CONFIG = {
   checkoutMode: 'gumroad',
   payhipStudioUrl: 'https://payhip.com/b/vwtU3',
   stripeCheckoutEndpoint: '/api/checkout',
-  gumroadStudioUrl: 'https://caiodevtec.gumroad.com/l/codemotion-engine?wanted=true',
+  gumroadStudioUrl: 'https://caiodevtec.gumroad.com/l/codemotion-engine?code=LAUNCH&wanted=true',
   githubLiteUrl: 'https://github.com/caioalmeidasilvagamer-dev/code-motion-lite',
   githubProfileUrl: 'https://github.com/caioalmeidasilvagamer-dev',
   isConfigured: true,
