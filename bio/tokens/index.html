@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080B">
+<title>Save Tokens — stop burning your Claude limit</title>
+<meta name="description" content="Your Claude limit died in 15 minutes. It was not your code. Save Tokens finds the token eater in 2 minutes. $29.">
+<style>
+  :root{--acid:#22FF66;--bg:#07080B;--line:#1B1E24;--txt:#F3F4F6;--muted:#9CA3AF;--amber:#F59E0B}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;
+       background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+       background-size:50px 50px;background-position:center top}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 18px 44px}
+  .bar{height:6px;background:var(--acid);margin:0 0 26px}
+  .kicker{font:700 11px/1 Consolas,monospace;letter-spacing:.14em;color:var(--acid);text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:30px;line-height:1.06;margin:0 0 12px;letter-spacing:-.025em}
+  h1 em{font-style:normal;color:var(--acid)}
+  .sub{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 20px}
+  .term{background:#0B0E13;border:1px solid var(--line);padding:14px 14px 12px;margin:0 0 8px;font:400 12.5px/1.55 Consolas,monospace;color:#D1D5DB;white-space:pre-wrap}
+  .term b{color:var(--acid);font-weight:700}
+  .term i{color:var(--amber);font-style:normal}
+  .ex{color:#6B7280;font-size:11px;margin:0 0 24px;text-align:right}
+  .card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);background:#0B0E13;padding:16px 16px 14px;margin-bottom:12px;transition:border-color .15s;position:relative}
+  .card:active{border-color:var(--acid)}
+  .card--hero{border-color:var(--acid);background:linear-gradient(180deg,rgba(34,255,102,.09),rgba(34,255,102,.015))}
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .name{font-weight:800;font-size:16px;letter-spacing:.02em;text-transform:uppercase}
+  .price{font:700 18px/1 Consolas,monospace;color:var(--acid);white-space:nowrap}
+  .price del{color:var(--muted);font-size:13px;margin-left:6px;font-weight:400}
+  .desc{color:var(--muted);font-size:13.5px;line-height:1.45;margin:8px 0 0}
+  .list{color:var(--muted);font-size:12.5px;line-height:1.6;margin:8px 0 0;padding-left:16px}
+  .cta{display:block;margin-top:12px;background:var(--acid);color:#07080B;font-weight:800;font-size:14px;letter-spacing:.06em;text-align:center;padding:11px 12px;text-transform:uppercase}
+  .card--quiet{background:transparent}
+  .card--quiet .cta{background:transparent;color:var(--acid);border:1px solid var(--acid)}
+  .badge{display:inline-block;background:var(--amber);color:#07080B;font:800 10px/1 Consolas,monospace;letter-spacing:.08em;padding:4px 7px;margin-left:8px;vertical-align:middle}
+  .rule{height:1px;background:var(--line);margin:22px 0}
+  .foot{margin-top:26px;color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center}
+  .foot b{color:var(--txt)}
+  .mini{display:flex;gap:8px;margin:0 0 24px}
+  .mini div{flex:1;border:1px solid var(--line);padding:10px 9px;font-size:11.5px;line-height:1.35;color:var(--muted)}
+  .mini b{display:block;color:var(--txt);font-size:12.5px;margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"></div>
+  <p class="kicker">Claude Code skill · Pro and Max</p>
+  <h1>Your Claude limit died in <em>15 minutes</em>.</h1>
+  <p class="sub">It was not your code. It was 71k tokens of MCP servers, subagents and a bloated CLAUDE.md before you typed a word. Save Tokens finds the eater in 2 minutes.</p>
+
+  <div class="term">$ /save-tokens
+
+  usage       <b>1,247 / 10,000</b>  (12.5%)
+  top eater   browser MCP     <i>38%</i>
+  second      CLAUDE.md       <i>12%</i>
+  fix         disable 2 servers, fresh session per task
+  saved       <b>~47% of the limit</b></div>
+  <p class="ex">Example output</p>
+
+  <div class="mini">
+    <div><b>2 min</b>to find the eater</div>
+    <div><b>Pro or Max</b>no API key</div>
+    <div><b>Offline</b>markdown, no server</div>
+  </div>
+
+  <a class="card card--hero" href="https://caiodevtec.gumroad.com/l/lcdilp?wanted=true&amp;utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=tokens">
+    <div class="top">
+      <span class="name">Save Tokens</span>
+      <span class="price">$29</span>
+    </div>
+    <p class="desc">The audit that finds what is eating your limit, then tells you exactly what to turn off. Install in 5 minutes, run <b>/save-tokens</b>.</p>
+    <span class="cta">Fix my limit</span>
+  </a>
+
+  <a class="card" href="https://caiodevtec.gumroad.com/l/agent-pack?wanted=true&amp;utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=tokens">
+    <div class="top">
+      <span class="name">Agent Pack<span class="badge">8 skills</span></span>
+      <span class="price">$39</span>
+    </div>
+    <p class="desc">All 8 skills for $10 more than Save Tokens alone. Stop the loop, prove the fix, route the model, keep the rules.</p>
+    <ul class="list">
+      <li>Save Tokens · MCP Lean · Route Models</li>
+      <li>Rules That Stick · Stop Loop · Prove It</li>
+      <li>Safe Mode · Resume</li>
+    </ul>
+    <span class="cta">Get all 8</span>
+  </a>
+
+  <a class="card" href="https://caiodevtec.gumroad.com/l/full-dev-studio?code=UPGRADE&amp;wanted=true&amp;utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=tokens">
+    <div class="top">
+      <span class="name">Full Dev Studio</span>
+      <span class="price">$49<del>$79</del></span>
+    </div>
+    <p class="desc">Everything in the pack plus the 4 local 3D video engines, and one 30s clip rendered for you. Code UPGRADE applied.</p>
+    <span class="cta">Get the full stack</span>
+  </a>
+
+  <div class="rule"></div>
+
+  <a class="card card--quiet" href="https://caiodevtec.gumroad.com/l/hadoffmdfreetemplate">
+    <div class="top">
+      <span class="name">Free HANDOFF.md</span>
+      <span class="price">$0</span>
+    </div>
+    <p class="desc">Close a Claude session without losing the work. The template first, the skills later.</p>
+    <span class="cta">Send me the template</span>
+  </a>
+
+  <p class="foot">
+    <b>Comment “TOKENS” on any Reel</b> and it lands in your DM.<br>
+    Prices in USD · instant download · commercial rights included.
+  </p>
+</div>
+</body>
+</html>
