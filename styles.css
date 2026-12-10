@@ -1439,3 +1439,13 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* --- 03.B bundle strip (skills pack + full studio) --- */
+.bundle-strip{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px;padding:26px 28px;border:1px solid var(--acid);background:linear-gradient(180deg,rgba(34,255,102,.08),rgba(34,255,102,.015))}
+.bundle-strip__copy{max-width:56ch}
+.bundle-strip__copy h3{margin:8px 0 10px;font-size:clamp(1.15rem,2.4vw,1.55rem);letter-spacing:-.01em}
+.bundle-strip__copy p{margin:0;color:var(--ink-dark-muted);line-height:1.55;font-size:.95rem}
+.bundle-strip__offers{display:flex;gap:12px;flex-wrap:wrap}
+.bundle-strip__offers .btn{gap:.45rem}
+.bundle-strip__offers small{font-weight:400;font-size:.72rem;opacity:.7;text-transform:none;letter-spacing:0}
+@media (max-width:760px){.bundle-strip{padding:20px;gap:18px}.bundle-strip__offers{width:100%}.bundle-strip__offers .btn{flex:1 1 100%;justify-content:center}}
