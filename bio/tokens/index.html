@@ -3,50 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07080B">
+<meta name="theme-color" content="#050507">
 <title>Save Tokens — stop burning your Claude limit</title>
 <meta name="description" content="Your Claude limit died in 15 minutes. It was not your code. Save Tokens finds the token eater in 2 minutes. $29.">
-<style>
-  :root{--acid:#22FF66;--bg:#07080B;--line:#1B1E24;--txt:#F3F4F6;--muted:#9CA3AF;--amber:#F59E0B}
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;
-       background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-       background-size:50px 50px;background-position:center top}
-  .wrap{max-width:480px;margin:0 auto;padding:28px 18px 44px}
-  .bar{height:6px;background:var(--acid);margin:0 0 26px}
-  .kicker{font:700 11px/1 Consolas,monospace;letter-spacing:.14em;color:var(--acid);text-transform:uppercase;margin-bottom:14px}
-  h1{font-size:30px;line-height:1.06;margin:0 0 12px;letter-spacing:-.025em}
-  h1 em{font-style:normal;color:var(--acid)}
-  .sub{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 20px}
-  .term{background:#0B0E13;border:1px solid var(--line);padding:14px 14px 12px;margin:0 0 8px;font:400 12.5px/1.55 Consolas,monospace;color:#D1D5DB;white-space:pre-wrap}
-  .term b{color:var(--acid);font-weight:700}
-  .term i{color:var(--amber);font-style:normal}
-  .ex{color:#6B7280;font-size:11px;margin:0 0 24px;text-align:right}
-  .card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);background:#0B0E13;padding:16px 16px 14px;margin-bottom:12px;transition:border-color .15s;position:relative}
-  .card:active{border-color:var(--acid)}
-  .card--hero{border-color:var(--acid);background:linear-gradient(180deg,rgba(34,255,102,.09),rgba(34,255,102,.015))}
-  .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-  .name{font-weight:800;font-size:16px;letter-spacing:.02em;text-transform:uppercase}
-  .price{font:700 18px/1 Consolas,monospace;color:var(--acid);white-space:nowrap}
-  .price del{color:var(--muted);font-size:13px;margin-left:6px;font-weight:400}
-  .desc{color:var(--muted);font-size:13.5px;line-height:1.45;margin:8px 0 0}
-  .list{color:var(--muted);font-size:12.5px;line-height:1.6;margin:8px 0 0;padding-left:16px}
-  .cta{display:block;margin-top:12px;background:var(--acid);color:#07080B;font-weight:800;font-size:14px;letter-spacing:.06em;text-align:center;padding:11px 12px;text-transform:uppercase}
-  .card--quiet{background:transparent}
-  .card--quiet .cta{background:transparent;color:var(--acid);border:1px solid var(--acid)}
-  .badge{display:inline-block;background:var(--amber);color:#07080B;font:800 10px/1 Consolas,monospace;letter-spacing:.08em;padding:4px 7px;margin-left:8px;vertical-align:middle}
-  .rule{height:1px;background:var(--line);margin:22px 0}
-  .foot{margin-top:26px;color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center}
-  .foot b{color:var(--txt)}
-  .mini{display:flex;gap:8px;margin:0 0 24px}
-  .mini div{flex:1;border:1px solid var(--line);padding:10px 9px;font-size:11.5px;line-height:1.35;color:var(--muted)}
-  .mini b{display:block;color:var(--txt);font-size:12.5px;margin-bottom:3px}
-</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050507'/%3E%3Crect width='32' height='4' fill='%2300F0FF'/%3E%3Crect y='28' width='32' height='4' fill='%23FF1E8E'/%3E%3Cpath d='M8 11l6 5-6 5M16 21h8' stroke='%2322FF66' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/Syne-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/bio/bio.css">
 </head>
 <body>
+<div class="smpte-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
-  <div class="bar"></div>
+  <div class="brand">
+    <img src="/assets/caio-avatar.jpg" width="28" height="28" alt="Caio Almeida avatar">
+    <span>CODEMOTION<em>.ENGINE</em></span>
+  </div>
+
   <p class="kicker">Claude Code skill · Pro and Max</p>
   <h1>Your Claude limit died in <em>15 minutes</em>.</h1>
   <p class="sub">It was not your code. It was 71k tokens of MCP servers, subagents and a bloated CLAUDE.md before you typed a word. Save Tokens finds the eater in 2 minutes.</p>
@@ -56,7 +27,8 @@
   usage       <b>1,247 / 10,000</b>  (12.5%)
   top eater   browser MCP     <i>38%</i>
   second      CLAUDE.md       <i>12%</i>
-  fix         disable 2 servers, fresh session per task
+  fix         disable 2 servers,
+              fresh session per task
   saved       <b>~47% of the limit</b></div>
   <p class="ex">Example output</p>
 
@@ -67,6 +39,7 @@
   </div>
 
   <a class="card card--hero" href="https://caiodevtec.gumroad.com/l/lcdilp?wanted=true&amp;utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=tokens">
+    <span class="idx">[01] START HERE</span>
     <div class="top">
       <span class="name">Save Tokens</span>
       <span class="price">$29</span>
@@ -76,6 +49,7 @@
   </a>
 
   <a class="card" href="https://caiodevtec.gumroad.com/l/agent-pack?wanted=true&amp;utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=tokens">
+    <span class="idx">[02]</span>
     <div class="top">
       <span class="name">Agent Pack<span class="badge">8 skills</span></span>
       <span class="price">$39</span>
@@ -90,6 +64,7 @@
   </a>
 
   <a class="card" href="https://caiodevtec.gumroad.com/l/full-dev-studio?code=UPGRADE&amp;wanted=true&amp;utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=tokens">
+    <span class="idx">[03]</span>
     <div class="top">
       <span class="name">Full Dev Studio</span>
       <span class="price">$49<del>$79</del></span>
@@ -101,6 +76,7 @@
   <div class="rule"></div>
 
   <a class="card card--quiet" href="https://caiodevtec.gumroad.com/l/hadoffmdfreetemplate">
+    <span class="idx">[00] FREE</span>
     <div class="top">
       <span class="name">Free HANDOFF.md</span>
       <span class="price">$0</span>
