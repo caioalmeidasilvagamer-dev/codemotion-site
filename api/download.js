@@ -53,7 +53,7 @@ export async function GET(request) {
     const blobResult = await resolvePrivateZipPathname();
     if (!blobResult) {
       return new Response(
-        'Release ZIP not uploaded yet. Please contact @caiodevtec with your receipt.',
+        'Release ZIP not uploaded yet. Please contact @caiodevtec.hq on Instagram with your receipt.',
         { status: 404 }
       );
     }
