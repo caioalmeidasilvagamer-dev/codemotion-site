@@ -17,7 +17,7 @@ function buildInlineLineItems(origin) {
         product_data: {
           name: 'CodeMotion Engine — Full Studio (All 4 Engines)',
           description:
-            'All 4 local code-rendered 3D & motion video studios + Commercial Sales Reel presets + Full Commercial License (Early-Bird Launch Price).',
+            'All 4 local code-rendered 3D & motion video studios + Commercial Sales Reel presets + Full Commercial License.',
           images: [`${origin}/assets/og-cover.jpg`],
         },
       },
