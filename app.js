@@ -48,7 +48,7 @@
         : cfg.gumroadStudioUrl;
   const map = {
     studio: studioUrl,
-    lite: cfg.githubLiteUrl,
+    lite: cfg.gumroadLiteUrl || cfg.githubLiteUrl,
     githubProfile: cfg.githubProfileUrl,
   };
 
